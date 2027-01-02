@@ -4,7 +4,7 @@ COPY . /whitepaper
 RUN npm install --force
 RUN npm run build
 
-FROM public.ecr.aws/nginx/nginx-unprivileged:1.31.9-alpine-slim@sha256:75e85a09b0f25bd46d49a9fd85589ffa70b0459c8ed5ee0dc6596fd642e1f829
+FROM public.ecr.aws/nginx/nginx-unprivileged:1.31.11-alpine-slim@sha256:cc3bcf44f7965b903393e26c316d84b253471d26e62a85cb9c99d27e6f5a547c
 RUN echo 'absolute_redirect off;' > /etc/nginx/conf.d/absolute-redirect.conf
 COPY --from=builder /whitepaper/build /usr/share/nginx/html
 EXPOSE 8080
